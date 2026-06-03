@@ -8,11 +8,22 @@ interface Task {
   assignee?: { email: string } | null;
 }
 
-export function TaskCard({ task, onMove }: { task: Task; onMove: (id: string, status: string) => void }) {
+export function TaskCard({
+  task,
+  onMove,
+  onClick,
+}: {
+  task: Task;
+  onMove: (id: string, status: string) => void;
+  onClick?: () => void;
+}) {
   const nextStatus = getNextStatus(task.status);
 
   return (
-    <div className="bg-white rounded border p-3 shadow-sm">
+    <div
+      className="bg-white rounded border p-3 shadow-sm cursor-pointer"
+      onClick={onClick}
+    >
       <p className="font-medium text-sm">{task.title}</p>
       <div className="flex items-center gap-2 mt-1">
         <span className="text-xs px-1.5 py-0.5 bg-gray-200 rounded">{task.priority}</span>
@@ -20,7 +31,10 @@ export function TaskCard({ task, onMove }: { task: Task; onMove: (id: string, st
       </div>
       {nextStatus && (
         <button
-          onClick={() => onMove(task.id, nextStatus)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onMove(task.id, nextStatus);
+          }}
           className="mt-2 text-xs text-blue-600 hover:underline"
         >
           Move to {nextStatus.replace("_", " ")}

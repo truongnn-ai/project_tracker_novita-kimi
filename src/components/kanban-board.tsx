@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { TaskCard } from "./task-card";
+import { TaskDetail } from "./task-detail";
 
 const STATUSES = ["todo", "in_progress", "in_review", "done"] as const;
 
@@ -18,6 +19,7 @@ interface Task {
 export function KanbanBoard({ workspaceId, projectId }: { workspaceId: string; projectId: string }) {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [title, setTitle] = useState("");
+  const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
 
   useEffect(() => {
     load();
@@ -86,12 +88,15 @@ export function KanbanBoard({ workspaceId, projectId }: { workspaceId: string; p
               {tasks
                 .filter((t) => t.status === status)
                 .map((task) => (
-                  <TaskCard key={task.id} task={task} onMove={moveTask} />
+                  <TaskCard key={task.id} task={task} onMove={moveTask} onClick={() => setSelectedTaskId(task.id)} />
                 ))}
             </div>
           </div>
         ))}
       </div>
+      {selectedTaskId && (
+        <TaskDetail taskId={selectedTaskId} workspaceId={workspaceId} onClose={() => setSelectedTaskId(null)} />
+      )}
     </div>
   );
 }
