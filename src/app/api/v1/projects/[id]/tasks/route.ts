@@ -4,6 +4,7 @@ import { withWorkspaceAuth, requireRole } from "@/lib/auth/middleware";
 import { taskCreateSchema } from "@/lib/validators";
 import { success, error } from "@/lib/api-response";
 import { ApiError } from "@/lib/errors";
+import { emitToWorkspace } from "@/lib/sse";
 
 async function getProjectWorkspaceId(projectId: string) {
   const project = await prisma.project.findUnique({ where: { id: projectId } });
@@ -58,6 +59,8 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
 
       return t;
     });
+
+    emitToWorkspace(workspaceId, { type: "task:created", data: task });
 
     return success({ task }, 201);
   } catch (err) {

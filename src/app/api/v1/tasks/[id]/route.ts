@@ -5,6 +5,7 @@ import { canTransition } from "@/lib/state-machine";
 import { taskUpdateSchema } from "@/lib/validators";
 import { success, error } from "@/lib/api-response";
 import { ApiError } from "@/lib/errors";
+import { emitToWorkspace } from "@/lib/sse";
 
 async function getTaskContext(taskId: string) {
   const task = await prisma.task.findUnique({
@@ -78,6 +79,8 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
 
       return t;
     });
+
+    emitToWorkspace(workspaceId, { type: "task:updated", data: updated });
 
     return success({ task: updated });
   } catch (err) {
