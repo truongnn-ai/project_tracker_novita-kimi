@@ -7,8 +7,10 @@ import { signupSchema } from "@/lib/validators";
 import { success, error } from "@/lib/api-response";
 import { ApiError } from "@/lib/errors";
 import { cookies } from "next/headers";
+import { ensureJobsStarted } from "@/lib/init";
 
 export async function POST(req: NextRequest) {
+  await ensureJobsStarted();
   try {
     const body = await req.json();
     const parsed = signupSchema.parse(body);
