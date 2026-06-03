@@ -1,0 +1,17 @@
+{
+  "enabledPlugins": {
+    "claude-code-setup@claude-plugins-official": false,
+    "code-review@claude-plugins-official": false,
+    "frontend-design@claude-plugins-official": false,
+    "superpowers@claude-plugins-official": false,
+    "superpowers@superpowers-marketplace-dev": true,
+    "skill-creator@claude-plugins-official": false
+  },
+  "extraKnownMarketplaces": {},
+  "env": {
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "moonshotai/kimi-k2.6",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "moonshotai/kimi-k2.6",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "moonshotai/kimi-k2.6",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "moonshotai/kimi-k2.6"
+  }
+}
